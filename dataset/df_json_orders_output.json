@@ -1,0 +1,20 @@
+{
+	"name": "df_json_orders_output",
+	"properties": {
+		"linkedServiceName": {
+			"referenceName": "ls_adls_orders_sink",
+			"type": "LinkedServiceReference"
+		},
+		"annotations": [],
+		"type": "Json",
+		"typeProperties": {
+			"location": {
+				"type": "AzureBlobFSLocation",
+				"folderPath": "result",
+				"fileSystem": "landingzone"
+			}
+		},
+		"schema": {}
+	},
+	"type": "Microsoft.DataFactory/factories/datasets"
+}

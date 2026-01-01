@@ -1,0 +1,64 @@
+{
+	"name": "pl_execution_sql_adls_you",
+	"properties": {
+		"activities": [
+			{
+				"name": "Execute Pipeline1 Ingestion",
+				"type": "ExecutePipeline",
+				"dependsOn": [],
+				"policy": {
+					"secureInput": false
+				},
+				"userProperties": [],
+				"typeProperties": {
+					"pipeline": {
+						"referenceName": "pl_sql_adls_you",
+						"type": "PipelineReference"
+					},
+					"waitOnCompletion": true,
+					"parameters": {
+						"schema": "source",
+						"table": "orders"
+					}
+				}
+			},
+			{
+				"name": "Web_Logic_Alert",
+				"type": "WebActivity",
+				"dependsOn": [
+					{
+						"activity": "Execute Pipeline1 Ingestion",
+						"dependencyConditions": [
+							"Failed"
+						]
+					}
+				],
+				"policy": {
+					"timeout": "0.12:00:00",
+					"retry": 0,
+					"retryIntervalInSeconds": 30,
+					"secureOutput": false,
+					"secureInput": false
+				},
+				"userProperties": [],
+				"typeProperties": {
+					"method": "POST",
+					"url": {
+						"value": "https://prod-26.centralindia.logic.azure.com:443/workflows/00306eb6338f4173b6738d805e245ae4/triggers/When_an_HTTP_request_is_received/paths/invoke?api-version=2016-10-01&sp=%2Ftriggers%2FWhen_an_HTTP_request_is_received%2Frun&sv=1.0&sig=MAAzH8vCo4DW_o2vtT6P10lt7Nt1xaSW1gM5UzNuRZc",
+						"type": "Expression"
+					},
+					"body": {
+						"value": "{\n    \"pipeline_name\" : \"@{pipeline().Pipeline}\",\n    \"pipeline_run_id\" : \"@{pipeline().RunId}\"\n}",
+						"type": "Expression"
+					}
+				}
+			}
+		],
+		"folder": {
+			"name": "youtube"
+		},
+		"annotations": [],
+		"lastPublishTime": "2025-12-25T16:55:46Z"
+	},
+	"type": "Microsoft.DataFactory/factories/pipelines"
+}

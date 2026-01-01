@@ -1,0 +1,25 @@
+{
+	"name": "tr_file_arrival_blob_ingest_process_order",
+	"properties": {
+		"annotations": [],
+		"runtimeState": "Stopped",
+		"pipelines": [
+			{
+				"pipelineReference": {
+					"referenceName": "pl_execute_order_order_items",
+					"type": "PipelineReference"
+				}
+			}
+		],
+		"type": "BlobEventsTrigger",
+		"typeProperties": {
+			"blobPathBeginsWith": "/retailraw/blobs/",
+			"ignoreEmptyBlobs": true,
+			"scope": "/subscriptions/27c66bee-bf96-4f8a-b910-f5872a58e13b/resourceGroups/ADE-Health-Lending-SD-rg/providers/Microsoft.Storage/storageAccounts/databricksblob89",
+			"events": [
+				"Microsoft.Storage.BlobCreated",
+				"Microsoft.Storage.BlobDeleted"
+			]
+		}
+	}
+}

@@ -1,0 +1,15 @@
+{
+	"name": "dbs-data-factory",
+	"location": "centralindia",
+	"identity": {
+		"type": "SystemAssigned,UserAssigned",
+		"principalId": "09438a35-7b4f-456c-b8ec-956cff223e91",
+		"tenantId": "9e72a44a-c1b4-4c2e-9637-1c584ecce856",
+		"userAssignedIdentities": {
+			"/subscriptions/27c66bee-bf96-4f8a-b910-f5872a58e13b/resourcegroups/ADE-Health-Lending-SD-rg/providers/Microsoft.ManagedIdentity/userAssignedIdentities/adf_user_assigned": {
+				"clientId": "a213f5af-8e85-4612-8aa9-af14c2664729",
+				"principalId": "4b7cbbd0-f90e-4ae5-84eb-43a6cb8ed344"
+			}
+		}
+	}
+}

@@ -1,0 +1,75 @@
+{
+	"name": "pl_execute_order_order_items",
+	"properties": {
+		"activities": [
+			{
+				"name": "ingest order and order items data",
+				"type": "ExecutePipeline",
+				"dependsOn": [],
+				"policy": {
+					"secureInput": false
+				},
+				"userProperties": [],
+				"typeProperties": {
+					"pipeline": {
+						"referenceName": "pl_retail_order_and_order_items",
+						"type": "PipelineReference"
+					},
+					"waitOnCompletion": true
+				}
+			},
+			{
+				"name": "process orders",
+				"type": "ExecutePipeline",
+				"dependsOn": [
+					{
+						"activity": "ingest order and order items data",
+						"dependencyConditions": [
+							"Succeeded"
+						]
+					}
+				],
+				"policy": {
+					"secureInput": false
+				},
+				"userProperties": [],
+				"typeProperties": {
+					"pipeline": {
+						"referenceName": "pl_process_order_and_order_items",
+						"type": "PipelineReference"
+					},
+					"waitOnCompletion": true
+				}
+			},
+			{
+				"name": "ingest to sql",
+				"type": "ExecutePipeline",
+				"dependsOn": [
+					{
+						"activity": "process orders",
+						"dependencyConditions": [
+							"Succeeded"
+						]
+					}
+				],
+				"policy": {
+					"secureInput": false
+				},
+				"userProperties": [],
+				"typeProperties": {
+					"pipeline": {
+						"referenceName": "pl_adls_high_order_value_sql",
+						"type": "PipelineReference"
+					},
+					"waitOnCompletion": true
+				}
+			}
+		],
+		"folder": {
+			"name": "execute_order_order_items_pipeline"
+		},
+		"annotations": [],
+		"lastPublishTime": "2025-12-24T19:50:16Z"
+	},
+	"type": "Microsoft.DataFactory/factories/pipelines"
+}

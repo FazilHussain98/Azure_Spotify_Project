@@ -1,0 +1,95 @@
+{
+	"name": "pl_copy_products_http_adls_parameterized",
+	"properties": {
+		"activities": [
+			{
+				"name": "Copy retail data",
+				"type": "Copy",
+				"dependsOn": [],
+				"policy": {
+					"timeout": "0.12:00:00",
+					"retry": 0,
+					"retryIntervalInSeconds": 30,
+					"secureOutput": false,
+					"secureInput": false
+				},
+				"userProperties": [],
+				"typeProperties": {
+					"source": {
+						"type": "DelimitedTextSource",
+						"storeSettings": {
+							"type": "AzureBlobStorageReadSettings",
+							"recursive": true,
+							"enablePartitionDiscovery": false
+						},
+						"formatSettings": {
+							"type": "DelimitedTextReadSettings"
+						}
+					},
+					"sink": {
+						"type": "DelimitedTextSink",
+						"storeSettings": {
+							"type": "AzureBlobFSWriteSettings"
+						},
+						"formatSettings": {
+							"type": "DelimitedTextWriteSettings",
+							"quoteAllText": true,
+							"fileExtension": ".txt"
+						}
+					},
+					"enableStaging": false,
+					"translator": {
+						"type": "TabularTranslator",
+						"typeConversion": true,
+						"typeConversionSettings": {
+							"allowDataTruncation": true,
+							"treatBooleanAsNumber": false
+						}
+					}
+				},
+				"inputs": [
+					{
+						"referenceName": "dsDelimitedText_products_source",
+						"type": "DatasetReference",
+						"parameters": {
+							"base_url_ds_level": {
+								"value": "@pipeline().parameters.base_url_pipeline_level",
+								"type": "Expression"
+							},
+							"relative_url": {
+								"value": "@pipeline().parameters.relative_url_pipeline_level",
+								"type": "Expression"
+							}
+						}
+					}
+				],
+				"outputs": [
+					{
+						"referenceName": "ds_DelimitedText_products_sink",
+						"type": "DatasetReference",
+						"parameters": {
+							"file_name": {
+								"value": "@pipeline().parameters.file_name_pipeline_level",
+								"type": "Expression"
+							}
+						}
+					}
+				]
+			}
+		],
+		"parameters": {
+			"base_url_pipeline_level": {
+				"type": "string"
+			},
+			"relative_url_pipeline_level": {
+				"type": "string"
+			},
+			"file_name_pipeline_level": {
+				"type": "string"
+			}
+		},
+		"annotations": [],
+		"lastPublishTime": "2025-12-23T18:29:40Z"
+	},
+	"type": "Microsoft.DataFactory/factories/pipelines"
+}

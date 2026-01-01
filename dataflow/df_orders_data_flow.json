@@ -1,0 +1,60 @@
+{
+	"name": "df_orders_data_flow",
+	"properties": {
+		"type": "MappingDataFlow",
+		"typeProperties": {
+			"sources": [
+				{
+					"dataset": {
+						"referenceName": "ds_orders_csv_sink",
+						"type": "DatasetReference"
+					},
+					"name": "ordersinputstream"
+				}
+			],
+			"sinks": [
+				{
+					"dataset": {
+						"referenceName": "df_json_orders_output",
+						"type": "DatasetReference"
+					},
+					"name": "sinkordersadlsdata"
+				}
+			],
+			"transformations": [
+				{
+					"name": "selectorders"
+				},
+				{
+					"name": "aggregatecount"
+				}
+			],
+			"scriptLines": [
+				"source(output(",
+				"          order_id as short,",
+				"          order_date as string,",
+				"          order_customer_id as short,",
+				"          order_status as string",
+				"     ),",
+				"     allowSchemaDrift: true,",
+				"     validateSchema: false,",
+				"     ignoreNoFilesFound: false) ~> ordersinputstream",
+				"ordersinputstream select(mapColumn(",
+				"          order_id,",
+				"          customer_id = order_customer_id,",
+				"          order_status",
+				"     ),",
+				"     skipDuplicateMapInputs: false,",
+				"     skipDuplicateMapOutputs: false) ~> selectorders",
+				"selectorders aggregate(groupBy(order_status),",
+				"     customer_id = count(order_id)) ~> aggregatecount",
+				"aggregatecount sink(allowSchemaDrift: true,",
+				"     validateSchema: false,",
+				"     umask: 0022,",
+				"     preCommands: [],",
+				"     postCommands: [],",
+				"     saveOrder: 1) ~> sinkordersadlsdata"
+			]
+		}
+	}
+}

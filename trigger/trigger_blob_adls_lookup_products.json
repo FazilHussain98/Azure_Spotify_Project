@@ -1,0 +1,24 @@
+{
+	"name": "trigger_blob_adls_lookup_products",
+	"properties": {
+		"annotations": [],
+		"runtimeState": "Stopped",
+		"pipelines": [
+			{
+				"pipelineReference": {
+					"referenceName": "pl_lookup_blob_adls_products",
+					"type": "PipelineReference"
+				}
+			}
+		],
+		"type": "ScheduleTrigger",
+		"typeProperties": {
+			"recurrence": {
+				"frequency": "Day",
+				"interval": 1,
+				"startTime": "2025-12-24T00:08:00",
+				"timeZone": "India Standard Time"
+			}
+		}
+	}
+}

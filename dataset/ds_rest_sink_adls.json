@@ -1,0 +1,24 @@
+{
+	"name": "ds_rest_sink_adls",
+	"properties": {
+		"linkedServiceName": {
+			"referenceName": "ls_youtube_adls_source",
+			"type": "LinkedServiceReference"
+		},
+		"folder": {
+			"name": "youtube"
+		},
+		"annotations": [],
+		"type": "Json",
+		"typeProperties": {
+			"location": {
+				"type": "AzureBlobFSLocation",
+				"fileName": "pokemon.json",
+				"folderPath": "API",
+				"fileSystem": "sink"
+			}
+		},
+		"schema": {}
+	},
+	"type": "Microsoft.DataFactory/factories/datasets"
+}

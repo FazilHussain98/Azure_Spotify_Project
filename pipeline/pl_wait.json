@@ -1,0 +1,22 @@
+{
+	"name": "pl_wait",
+	"properties": {
+		"activities": [
+			{
+				"name": "Wait",
+				"type": "Wait",
+				"dependsOn": [],
+				"userProperties": [],
+				"typeProperties": {
+					"waitTimeInSeconds": 1
+				}
+			}
+		],
+		"folder": {
+			"name": "youtube 4 - data flow"
+		},
+		"annotations": [],
+		"lastPublishTime": "2025-12-26T16:38:48Z"
+	},
+	"type": "Microsoft.DataFactory/factories/pipelines"
+}
