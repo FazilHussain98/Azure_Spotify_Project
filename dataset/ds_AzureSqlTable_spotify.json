@@ -1,0 +1,15 @@
+{
+	"name": "ds_AzureSqlTable_spotify",
+	"properties": {
+		"linkedServiceName": {
+			"referenceName": "ls_AzureSqlDatabase_spotify",
+			"type": "LinkedServiceReference"
+		},
+		"folder": {
+			"name": "spotify_datasets"
+		},
+		"annotations": [],
+		"type": "AzureSqlTable",
+		"schema": []
+	}
+}

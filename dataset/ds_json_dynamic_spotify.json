@@ -1,5 +1,5 @@
 {
-	"name": "ls_json_dynamic_spotify",
+	"name": "ds_json_dynamic_spotify",
 	"properties": {
 		"linkedServiceName": {
 			"referenceName": "ls_AzureDataLakeStorage_spotify",
@@ -15,6 +15,9 @@
 			"file": {
 				"type": "string"
 			}
+		},
+		"folder": {
+			"name": "spotify_datasets"
 		},
 		"annotations": [],
 		"type": "Json",
