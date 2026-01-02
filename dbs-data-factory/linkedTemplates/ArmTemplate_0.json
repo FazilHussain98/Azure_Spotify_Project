@@ -1,0 +1,522 @@
+{
+	"$schema": "http://schema.management.azure.com/schemas/2015-01-01/deploymentTemplate.json#",
+	"contentVersion": "1.0.0.0",
+	"parameters": {
+		"factoryName": {
+			"type": "string",
+			"metadata": "Data Factory name",
+			"defaultValue": "dbs-data-factory"
+		},
+		"lsAzureDataLakeStorage_products_sink_accountKey": {
+			"type": "secureString",
+			"metadata": "Secure string for 'accountKey' of 'lsAzureDataLakeStorage_products_sink'"
+		},
+		"ls_AzureBlobStorage_lookup_products_source_connectionString": {
+			"type": "secureString",
+			"metadata": "Secure string for 'connectionString' of 'ls_AzureBlobStorage_lookup_products_source'"
+		},
+		"ls_AzureBlobStorage_retail_orders_source_connectionString": {
+			"type": "secureString",
+			"metadata": "Secure string for 'connectionString' of 'ls_AzureBlobStorage_retail_orders_source'"
+		},
+		"ls_AzureDataLakeStorage_retail_orders_sink_accountKey": {
+			"type": "secureString",
+			"metadata": "Secure string for 'accountKey' of 'ls_AzureDataLakeStorage_retail_orders_sink'"
+		},
+		"ls_AzureDataLakeStorage_spotify_accountKey": {
+			"type": "secureString",
+			"metadata": "Secure string for 'accountKey' of 'ls_AzureDataLakeStorage_spotify'"
+		},
+		"ls_AzureSqlDatabase_customers_sink_password": {
+			"type": "secureString",
+			"metadata": "Secure string for 'password' of 'ls_AzureSqlDatabase_customers_sink'"
+		},
+		"ls_AzureSqlDatabase_premium_orders_password": {
+			"type": "secureString",
+			"metadata": "Secure string for 'password' of 'ls_AzureSqlDatabase_premium_orders'"
+		},
+		"ls_AzureSqlDatabase_spotify_password": {
+			"type": "secureString",
+			"metadata": "Secure string for 'password' of 'ls_AzureSqlDatabase_spotify'"
+		},
+		"ls_HttpServer_products_source_connectionString": {
+			"type": "secureString",
+			"metadata": "Secure string for 'connectionString' of 'ls_HttpServer_products_source'"
+		},
+		"ls_adls_customers_source__sales_proj_accountKey": {
+			"type": "secureString",
+			"metadata": "Secure string for 'accountKey' of 'ls_adls_customers_source__sales_proj'"
+		},
+		"ls_adls_orders_sink_accountKey": {
+			"type": "secureString",
+			"metadata": "Secure string for 'accountKey' of 'ls_adls_orders_sink'"
+		},
+		"ls_adls_proj_source_accountKey": {
+			"type": "secureString",
+			"metadata": "Secure string for 'accountKey' of 'ls_adls_proj_source'"
+		},
+		"ls_customers_adls_source_accountKey": {
+			"type": "secureString",
+			"metadata": "Secure string for 'accountKey' of 'ls_customers_adls_source'"
+		},
+		"ls_youtube_AzureSqlDatabase_sink_password": {
+			"type": "secureString",
+			"metadata": "Secure string for 'password' of 'ls_youtube_AzureSqlDatabase_sink'"
+		},
+		"ls_youtube_adls_source_accountKey": {
+			"type": "secureString",
+			"metadata": "Secure string for 'accountKey' of 'ls_youtube_adls_source'"
+		},
+		"lsAzureDataLakeStorage_products_sink_properties_typeProperties_url": {
+			"type": "string",
+			"defaultValue": "https://storagedb67.dfs.core.windows.net/"
+		},
+		"lsAzureKeyVault_proj_source_properties_typeProperties_baseUrl": {
+			"type": "string",
+			"defaultValue": "https://sales-pipeline-kvs.vault.azure.net/"
+		},
+		"ls_AzureDataLakeStorage_retail_orders_sink_properties_typeProperties_url": {
+			"type": "string",
+			"defaultValue": "https://storagedb67.dfs.core.windows.net/"
+		},
+		"ls_AzureDataLakeStorage_spotify_properties_typeProperties_url": {
+			"type": "string",
+			"defaultValue": "https://storagedb67.dfs.core.windows.net/"
+		},
+		"ls_AzureSqlDatabase_customers_sink_properties_typeProperties_server": {
+			"type": "string",
+			"defaultValue": "azue-sql-ingest-db.database.windows.net"
+		},
+		"ls_AzureSqlDatabase_customers_sink_properties_typeProperties_database": {
+			"type": "string",
+			"defaultValue": "dbs-database"
+		},
+		"ls_AzureSqlDatabase_customers_sink_properties_typeProperties_userName": {
+			"type": "string",
+			"defaultValue": "Fazil"
+		},
+		"ls_AzureSqlDatabase_premium_orders_properties_typeProperties_server": {
+			"type": "string",
+			"defaultValue": "azue-sql-ingest-db.database.windows.net"
+		},
+		"ls_AzureSqlDatabase_premium_orders_properties_typeProperties_database": {
+			"type": "string",
+			"defaultValue": "dbs-database"
+		},
+		"ls_AzureSqlDatabase_premium_orders_properties_typeProperties_userName": {
+			"type": "string",
+			"defaultValue": "Fazil"
+		},
+		"ls_AzureSqlDatabase_spotify_properties_typeProperties_server": {
+			"type": "string",
+			"defaultValue": "azue-sql-ingest-db.database.windows.net"
+		},
+		"ls_AzureSqlDatabase_spotify_properties_typeProperties_database": {
+			"type": "string",
+			"defaultValue": "dbs-database"
+		},
+		"ls_AzureSqlDatabase_spotify_properties_typeProperties_userName": {
+			"type": "string",
+			"defaultValue": "Fazil"
+		},
+		"ls_RestService1_source_properties_typeProperties_url": {
+			"type": "string",
+			"defaultValue": "https://pokeapi.co/api/v2/pokemon"
+		},
+		"ls_adls_customers_source__sales_proj_properties_typeProperties_url": {
+			"type": "string",
+			"defaultValue": "https://storagedb67.dfs.core.windows.net/"
+		},
+		"ls_adls_orders_sink_properties_typeProperties_url": {
+			"type": "string",
+			"defaultValue": "https://storagedb67.dfs.core.windows.net/"
+		},
+		"ls_adls_proj_source_properties_typeProperties_url": {
+			"type": "string",
+			"defaultValue": "https://storagedb67.dfs.core.windows.net/"
+		},
+		"ls_customers_adls_source_properties_typeProperties_url": {
+			"type": "string",
+			"defaultValue": "https://storagedb67.dfs.core.windows.net/"
+		},
+		"ls_http_orders_dataset_source_properties_typeProperties_url": {
+			"type": "string",
+			"defaultValue": "https://files.cdn.thinkific.com/"
+		},
+		"ls_youtube_AzureSqlDatabase_sink_properties_typeProperties_server": {
+			"type": "string",
+			"defaultValue": "azue-sql-ingest-db.database.windows.net"
+		},
+		"ls_youtube_AzureSqlDatabase_sink_properties_typeProperties_database": {
+			"type": "string",
+			"defaultValue": "dbs-database"
+		},
+		"ls_youtube_AzureSqlDatabase_sink_properties_typeProperties_userName": {
+			"type": "string",
+			"defaultValue": "Fazil"
+		},
+		"ls_youtube_adls_source_properties_typeProperties_url": {
+			"type": "string",
+			"defaultValue": "https://storagedb67.dfs.core.windows.net/"
+		}
+	},
+	"variables": {
+		"factoryId": "[concat('Microsoft.DataFactory/factories/', parameters('factoryName'))]"
+	},
+	"resources": [
+		{
+			"name": "[concat(parameters('factoryName'), '/pl_wait')]",
+			"type": "Microsoft.DataFactory/factories/pipelines",
+			"apiVersion": "2018-06-01",
+			"properties": {
+				"activities": [
+					{
+						"name": "Wait",
+						"type": "Wait",
+						"dependsOn": [],
+						"userProperties": [],
+						"typeProperties": {
+							"waitTimeInSeconds": 1
+						}
+					}
+				],
+				"policy": {
+					"elapsedTimeMetric": {}
+				},
+				"folder": {
+					"name": "youtube 4 - data flow"
+				},
+				"annotations": [],
+				"lastPublishTime": "2025-12-26T16:38:48Z"
+			},
+			"dependsOn": []
+		},
+		{
+			"name": "[concat(parameters('factoryName'), '/lsAzureDataLakeStorage_products_sink')]",
+			"type": "Microsoft.DataFactory/factories/linkedServices",
+			"apiVersion": "2018-06-01",
+			"properties": {
+				"annotations": [],
+				"type": "AzureBlobFS",
+				"typeProperties": {
+					"url": "[parameters('lsAzureDataLakeStorage_products_sink_properties_typeProperties_url')]",
+					"accountKey": {
+						"type": "SecureString",
+						"value": "[parameters('lsAzureDataLakeStorage_products_sink_accountKey')]"
+					}
+				}
+			},
+			"dependsOn": []
+		},
+		{
+			"name": "[concat(parameters('factoryName'), '/lsAzureKeyVault_proj_source')]",
+			"type": "Microsoft.DataFactory/factories/linkedServices",
+			"apiVersion": "2018-06-01",
+			"properties": {
+				"annotations": [],
+				"type": "AzureKeyVault",
+				"typeProperties": {
+					"baseUrl": "[parameters('lsAzureKeyVault_proj_source_properties_typeProperties_baseUrl')]"
+				}
+			},
+			"dependsOn": []
+		},
+		{
+			"name": "[concat(parameters('factoryName'), '/ls_AzureBlobStorage_lookup_products_source')]",
+			"type": "Microsoft.DataFactory/factories/linkedServices",
+			"apiVersion": "2018-06-01",
+			"properties": {
+				"annotations": [],
+				"type": "AzureBlobStorage",
+				"typeProperties": {
+					"connectionString": "[parameters('ls_AzureBlobStorage_lookup_products_source_connectionString')]"
+				}
+			},
+			"dependsOn": []
+		},
+		{
+			"name": "[concat(parameters('factoryName'), '/ls_AzureBlobStorage_retail_orders_source')]",
+			"type": "Microsoft.DataFactory/factories/linkedServices",
+			"apiVersion": "2018-06-01",
+			"properties": {
+				"annotations": [],
+				"type": "AzureBlobStorage",
+				"typeProperties": {
+					"connectionString": "[parameters('ls_AzureBlobStorage_retail_orders_source_connectionString')]"
+				}
+			},
+			"dependsOn": []
+		},
+		{
+			"name": "[concat(parameters('factoryName'), '/ls_AzureDataLakeStorage_retail_orders_sink')]",
+			"type": "Microsoft.DataFactory/factories/linkedServices",
+			"apiVersion": "2018-06-01",
+			"properties": {
+				"annotations": [],
+				"type": "AzureBlobFS",
+				"typeProperties": {
+					"url": "[parameters('ls_AzureDataLakeStorage_retail_orders_sink_properties_typeProperties_url')]",
+					"accountKey": {
+						"type": "SecureString",
+						"value": "[parameters('ls_AzureDataLakeStorage_retail_orders_sink_accountKey')]"
+					}
+				}
+			},
+			"dependsOn": []
+		},
+		{
+			"name": "[concat(parameters('factoryName'), '/ls_AzureDataLakeStorage_spotify')]",
+			"type": "Microsoft.DataFactory/factories/linkedServices",
+			"apiVersion": "2018-06-01",
+			"properties": {
+				"annotations": [],
+				"type": "AzureBlobFS",
+				"typeProperties": {
+					"url": "[parameters('ls_AzureDataLakeStorage_spotify_properties_typeProperties_url')]",
+					"accountKey": {
+						"type": "SecureString",
+						"value": "[parameters('ls_AzureDataLakeStorage_spotify_accountKey')]"
+					}
+				}
+			},
+			"dependsOn": []
+		},
+		{
+			"name": "[concat(parameters('factoryName'), '/ls_AzureSqlDatabase_customers_sink')]",
+			"type": "Microsoft.DataFactory/factories/linkedServices",
+			"apiVersion": "2018-06-01",
+			"properties": {
+				"annotations": [],
+				"type": "AzureSqlDatabase",
+				"typeProperties": {
+					"server": "[parameters('ls_AzureSqlDatabase_customers_sink_properties_typeProperties_server')]",
+					"database": "[parameters('ls_AzureSqlDatabase_customers_sink_properties_typeProperties_database')]",
+					"encrypt": "mandatory",
+					"trustServerCertificate": false,
+					"authenticationType": "SQL",
+					"userName": "[parameters('ls_AzureSqlDatabase_customers_sink_properties_typeProperties_userName')]",
+					"password": {
+						"type": "SecureString",
+						"value": "[parameters('ls_AzureSqlDatabase_customers_sink_password')]"
+					}
+				}
+			},
+			"dependsOn": []
+		},
+		{
+			"name": "[concat(parameters('factoryName'), '/ls_AzureSqlDatabase_premium_orders')]",
+			"type": "Microsoft.DataFactory/factories/linkedServices",
+			"apiVersion": "2018-06-01",
+			"properties": {
+				"annotations": [],
+				"type": "AzureSqlDatabase",
+				"typeProperties": {
+					"server": "[parameters('ls_AzureSqlDatabase_premium_orders_properties_typeProperties_server')]",
+					"database": "[parameters('ls_AzureSqlDatabase_premium_orders_properties_typeProperties_database')]",
+					"encrypt": "mandatory",
+					"trustServerCertificate": false,
+					"authenticationType": "SQL",
+					"userName": "[parameters('ls_AzureSqlDatabase_premium_orders_properties_typeProperties_userName')]",
+					"password": {
+						"type": "SecureString",
+						"value": "[parameters('ls_AzureSqlDatabase_premium_orders_password')]"
+					}
+				}
+			},
+			"dependsOn": []
+		},
+		{
+			"name": "[concat(parameters('factoryName'), '/ls_AzureSqlDatabase_spotify')]",
+			"type": "Microsoft.DataFactory/factories/linkedServices",
+			"apiVersion": "2018-06-01",
+			"properties": {
+				"annotations": [],
+				"type": "AzureSqlDatabase",
+				"typeProperties": {
+					"server": "[parameters('ls_AzureSqlDatabase_spotify_properties_typeProperties_server')]",
+					"database": "[parameters('ls_AzureSqlDatabase_spotify_properties_typeProperties_database')]",
+					"encrypt": "mandatory",
+					"trustServerCertificate": false,
+					"authenticationType": "SQL",
+					"userName": "[parameters('ls_AzureSqlDatabase_spotify_properties_typeProperties_userName')]",
+					"password": {
+						"type": "SecureString",
+						"value": "[parameters('ls_AzureSqlDatabase_spotify_password')]"
+					}
+				}
+			},
+			"dependsOn": []
+		},
+		{
+			"name": "[concat(parameters('factoryName'), '/ls_HttpServer_products_source')]",
+			"type": "Microsoft.DataFactory/factories/linkedServices",
+			"apiVersion": "2018-06-01",
+			"properties": {
+				"annotations": [],
+				"type": "AzureBlobStorage",
+				"typeProperties": {
+					"connectionString": "[parameters('ls_HttpServer_products_source_connectionString')]"
+				}
+			},
+			"dependsOn": []
+		},
+		{
+			"name": "[concat(parameters('factoryName'), '/ls_RestService1_source')]",
+			"type": "Microsoft.DataFactory/factories/linkedServices",
+			"apiVersion": "2018-06-01",
+			"properties": {
+				"annotations": [],
+				"type": "RestService",
+				"typeProperties": {
+					"url": "[parameters('ls_RestService1_source_properties_typeProperties_url')]",
+					"enableServerCertificateValidation": true,
+					"authenticationType": "Anonymous"
+				}
+			},
+			"dependsOn": []
+		},
+		{
+			"name": "[concat(parameters('factoryName'), '/ls_adls_customers_source__sales_proj')]",
+			"type": "Microsoft.DataFactory/factories/linkedServices",
+			"apiVersion": "2018-06-01",
+			"properties": {
+				"annotations": [],
+				"type": "AzureBlobFS",
+				"typeProperties": {
+					"url": "[parameters('ls_adls_customers_source__sales_proj_properties_typeProperties_url')]",
+					"accountKey": {
+						"type": "SecureString",
+						"value": "[parameters('ls_adls_customers_source__sales_proj_accountKey')]"
+					}
+				}
+			},
+			"dependsOn": []
+		},
+		{
+			"name": "[concat(parameters('factoryName'), '/ls_adls_orders_sink')]",
+			"type": "Microsoft.DataFactory/factories/linkedServices",
+			"apiVersion": "2018-06-01",
+			"properties": {
+				"annotations": [],
+				"type": "AzureBlobFS",
+				"typeProperties": {
+					"url": "[parameters('ls_adls_orders_sink_properties_typeProperties_url')]",
+					"accountKey": {
+						"type": "SecureString",
+						"value": "[parameters('ls_adls_orders_sink_accountKey')]"
+					}
+				}
+			},
+			"dependsOn": []
+		},
+		{
+			"name": "[concat(parameters('factoryName'), '/ls_adls_proj_source')]",
+			"type": "Microsoft.DataFactory/factories/linkedServices",
+			"apiVersion": "2018-06-01",
+			"properties": {
+				"annotations": [],
+				"type": "AzureBlobFS",
+				"typeProperties": {
+					"url": "[parameters('ls_adls_proj_source_properties_typeProperties_url')]",
+					"accountKey": {
+						"type": "SecureString",
+						"value": "[parameters('ls_adls_proj_source_accountKey')]"
+					}
+				}
+			},
+			"dependsOn": []
+		},
+		{
+			"name": "[concat(parameters('factoryName'), '/ls_customers_adls_source')]",
+			"type": "Microsoft.DataFactory/factories/linkedServices",
+			"apiVersion": "2018-06-01",
+			"properties": {
+				"annotations": [],
+				"type": "AzureBlobFS",
+				"typeProperties": {
+					"url": "[parameters('ls_customers_adls_source_properties_typeProperties_url')]",
+					"accountKey": {
+						"type": "SecureString",
+						"value": "[parameters('ls_customers_adls_source_accountKey')]"
+					}
+				}
+			},
+			"dependsOn": []
+		},
+		{
+			"name": "[concat(parameters('factoryName'), '/ls_http_orders_dataset_source')]",
+			"type": "Microsoft.DataFactory/factories/linkedServices",
+			"apiVersion": "2018-06-01",
+			"properties": {
+				"annotations": [],
+				"type": "HttpServer",
+				"typeProperties": {
+					"url": "[parameters('ls_http_orders_dataset_source_properties_typeProperties_url')]",
+					"enableServerCertificateValidation": false,
+					"authenticationType": "Anonymous"
+				}
+			},
+			"dependsOn": []
+		},
+		{
+			"name": "[concat(parameters('factoryName'), '/ls_youtube_AzureSqlDatabase_sink')]",
+			"type": "Microsoft.DataFactory/factories/linkedServices",
+			"apiVersion": "2018-06-01",
+			"properties": {
+				"annotations": [],
+				"type": "AzureSqlDatabase",
+				"typeProperties": {
+					"server": "[parameters('ls_youtube_AzureSqlDatabase_sink_properties_typeProperties_server')]",
+					"database": "[parameters('ls_youtube_AzureSqlDatabase_sink_properties_typeProperties_database')]",
+					"encrypt": "optional",
+					"trustServerCertificate": false,
+					"authenticationType": "SQL",
+					"userName": "[parameters('ls_youtube_AzureSqlDatabase_sink_properties_typeProperties_userName')]",
+					"password": {
+						"type": "SecureString",
+						"value": "[parameters('ls_youtube_AzureSqlDatabase_sink_password')]"
+					}
+				}
+			},
+			"dependsOn": []
+		},
+		{
+			"name": "[concat(parameters('factoryName'), '/ls_youtube_adls_source')]",
+			"type": "Microsoft.DataFactory/factories/linkedServices",
+			"apiVersion": "2018-06-01",
+			"properties": {
+				"annotations": [],
+				"type": "AzureBlobFS",
+				"typeProperties": {
+					"url": "[parameters('ls_youtube_adls_source_properties_typeProperties_url')]",
+					"accountKey": {
+						"type": "SecureString",
+						"value": "[parameters('ls_youtube_adls_source_accountKey')]"
+					}
+				}
+			},
+			"dependsOn": []
+		},
+		{
+			"name": "[concat(parameters('factoryName'), '/RestResource1')]",
+			"type": "Microsoft.DataFactory/factories/datasets",
+			"apiVersion": "2018-06-01",
+			"properties": {
+				"linkedServiceName": {
+					"referenceName": "ls_RestService1_source",
+					"type": "LinkedServiceReference"
+				},
+				"folder": {
+					"name": "youtube"
+				},
+				"annotations": [],
+				"type": "RestResource",
+				"typeProperties": {},
+				"schema": []
+			},
+			"dependsOn": [
+				"[concat(variables('factoryId'), '/linkedServices/ls_RestService1_source')]"
+			]
+		}
+	]
+}

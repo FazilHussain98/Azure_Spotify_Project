@@ -1,0 +1,141 @@
+{
+	"$schema": "https://schema.management.azure.com/schemas/2015-01-01/deploymentParameters.json#",
+	"contentVersion": "1.0.0.0",
+	"parameters": {
+		"factoryName": {
+			"value": "dbs-data-factory"
+		},
+		"lsAzureDataLakeStorage_products_sink_accountKey": {
+			"value": ""
+		},
+		"ls_AzureBlobStorage_lookup_products_source_connectionString": {
+			"value": ""
+		},
+		"ls_AzureBlobStorage_retail_orders_source_connectionString": {
+			"value": ""
+		},
+		"ls_AzureDataLakeStorage_retail_orders_sink_accountKey": {
+			"value": ""
+		},
+		"ls_AzureDataLakeStorage_spotify_accountKey": {
+			"value": ""
+		},
+		"ls_AzureSqlDatabase_customers_sink_password": {
+			"value": ""
+		},
+		"ls_AzureSqlDatabase_premium_orders_password": {
+			"value": ""
+		},
+		"ls_AzureSqlDatabase_spotify_password": {
+			"value": ""
+		},
+		"ls_HttpServer_products_source_connectionString": {
+			"value": ""
+		},
+		"ls_adls_customers_source__sales_proj_accountKey": {
+			"value": ""
+		},
+		"ls_adls_orders_sink_accountKey": {
+			"value": ""
+		},
+		"ls_adls_proj_source_accountKey": {
+			"value": ""
+		},
+		"ls_customers_adls_source_accountKey": {
+			"value": ""
+		},
+		"ls_youtube_AzureSqlDatabase_sink_password": {
+			"value": ""
+		},
+		"ls_youtube_adls_source_accountKey": {
+			"value": ""
+		},
+		"lsAzureDataLakeStorage_products_sink_properties_typeProperties_url": {
+			"value": "https://storagedb67.dfs.core.windows.net/"
+		},
+		"lsAzureKeyVault_proj_source_properties_typeProperties_baseUrl": {
+			"value": "https://sales-pipeline-kvs.vault.azure.net/"
+		},
+		"ls_AzureDataLakeStorage_retail_orders_sink_properties_typeProperties_url": {
+			"value": "https://storagedb67.dfs.core.windows.net/"
+		},
+		"ls_AzureDataLakeStorage_spotify_properties_typeProperties_url": {
+			"value": "https://storagedb67.dfs.core.windows.net/"
+		},
+		"ls_AzureDatabricks_proj_source_properties_typeProperties_existingClusterId": {
+			"value": "1231-135657-x0hjqtuj"
+		},
+		"ls_AzureSqlDatabase_customers_sink_properties_typeProperties_server": {
+			"value": "azue-sql-ingest-db.database.windows.net"
+		},
+		"ls_AzureSqlDatabase_customers_sink_properties_typeProperties_database": {
+			"value": "dbs-database"
+		},
+		"ls_AzureSqlDatabase_customers_sink_properties_typeProperties_userName": {
+			"value": "Fazil"
+		},
+		"ls_AzureSqlDatabase_premium_orders_properties_typeProperties_server": {
+			"value": "azue-sql-ingest-db.database.windows.net"
+		},
+		"ls_AzureSqlDatabase_premium_orders_properties_typeProperties_database": {
+			"value": "dbs-database"
+		},
+		"ls_AzureSqlDatabase_premium_orders_properties_typeProperties_userName": {
+			"value": "Fazil"
+		},
+		"ls_AzureSqlDatabase_spotify_properties_typeProperties_server": {
+			"value": "azue-sql-ingest-db.database.windows.net"
+		},
+		"ls_AzureSqlDatabase_spotify_properties_typeProperties_database": {
+			"value": "dbs-database"
+		},
+		"ls_AzureSqlDatabase_spotify_properties_typeProperties_userName": {
+			"value": "Fazil"
+		},
+		"ls_RestService1_source_properties_typeProperties_url": {
+			"value": "https://pokeapi.co/api/v2/pokemon"
+		},
+		"ls_adls_customers_source__sales_proj_properties_typeProperties_url": {
+			"value": "https://storagedb67.dfs.core.windows.net/"
+		},
+		"ls_adls_orders_sink_properties_typeProperties_url": {
+			"value": "https://storagedb67.dfs.core.windows.net/"
+		},
+		"ls_adls_proj_source_properties_typeProperties_url": {
+			"value": "https://storagedb67.dfs.core.windows.net/"
+		},
+		"ls_customers_adls_source_properties_typeProperties_url": {
+			"value": "https://storagedb67.dfs.core.windows.net/"
+		},
+		"ls_http_orders_dataset_source_properties_typeProperties_url": {
+			"value": "https://files.cdn.thinkific.com/"
+		},
+		"ls_youtube_AzureSqlDatabase_sink_properties_typeProperties_server": {
+			"value": "azue-sql-ingest-db.database.windows.net"
+		},
+		"ls_youtube_AzureSqlDatabase_sink_properties_typeProperties_database": {
+			"value": "dbs-database"
+		},
+		"ls_youtube_AzureSqlDatabase_sink_properties_typeProperties_userName": {
+			"value": "Fazil"
+		},
+		"ls_youtube_adls_source_properties_typeProperties_url": {
+			"value": "https://storagedb67.dfs.core.windows.net/"
+		},
+		"tr_file_arrival_blob_ingest_process_order_properties_typeProperties_scope": {
+			"value": "/subscriptions/27c66bee-bf96-4f8a-b910-f5872a58e13b/resourceGroups/ADE-Health-Lending-SD-rg/providers/Microsoft.Storage/storageAccounts/databricksblob89"
+		},
+		"tr_storage_event_sales_proj_properties_pl_sales_proj_parameters_filename": {
+			"value": "@triggerBody().filename"
+		},
+		"tr_storage_event_sales_proj_properties_typeProperties_scope": {
+			"value": "/subscriptions/27c66bee-bf96-4f8a-b910-f5872a58e13b/resourceGroups/ADE-Health-Lending-SD-rg/providers/Microsoft.Storage/storageAccounts/storagedb67"
+		},
+		"containerUri": {
+			"value": ""
+		},
+		"containerSasToken": {
+			"value": ""
+		}
+	}
+}
