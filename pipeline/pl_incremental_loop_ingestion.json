@@ -326,7 +326,7 @@
 						"activity": "ForEach_Table",
 						"dependencyConditions": [
 							"Failed",
-							"Skipped"
+							"Succeeded"
 						]
 					}
 				],
